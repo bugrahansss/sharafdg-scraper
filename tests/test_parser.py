@@ -25,7 +25,7 @@ def test_product_without_discount_or_rating():
     p = parse_product(read("product_no_discount.html"))
     assert p["original_price"] is None and p["discount_pct"] is None and p["discount_amount"] is None
     assert p["rating"] is None and p["review_count"] is None
-    assert p["availability"] == "OutOfStock" and p["express_delivery"] is False and p["seller_type"] == "sdg"
+    assert p["availability"] == "OutOfStock" and p["express_delivery"] is False and p["seller_type"] == "first_party"
 
 
 def test_sitemap():

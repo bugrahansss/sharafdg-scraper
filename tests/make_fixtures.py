@@ -45,6 +45,6 @@ BLOCKED = '<!DOCTYPE html><html><head><title>Just a moment...</title></head><bod
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     (OUT / "product_page.html").write_text(product_page(), encoding="utf-8")
-    (OUT / "product_no_discount.html").write_text(product_page(price=199, original=199, rating="", reviews="", availability="OutOfStock", express="no", seller_type="sdg"), encoding="utf-8")
+    (OUT / "product_no_discount.html").write_text(product_page(price=199, original=199, rating="", reviews="", availability="OutOfStock", express="no", seller_type="first_party"), encoding="utf-8")
     (OUT / "sitemap.xml").write_text(SITEMAP, encoding="utf-8")
     (OUT / "blocked_page.html").write_text(BLOCKED, encoding="utf-8")
