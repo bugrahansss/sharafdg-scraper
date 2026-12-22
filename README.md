@@ -7,7 +7,7 @@
 A Python scraper for [Sharaf DG UAE](https://uae.sharafdg.com), the electronics retailer. Two jobs:
 
 - **Find products:** every product URL from the public sitemap (about 24,000), filtered by keywords in the URL slug, in one request.
-- **Product data:** for each product page, the price in AED, original price, percent and amount off, availability, star rating and review count, SKU, brand, seller and seller type (Sharaf DG or marketplace), number of marketplace offers, express delivery, category path and promotion tags.
+- **Product data:** for each product page, the price in AED, original price, percent and amount off, availability, star rating and review count, SKU, brand, seller and seller type (first party or marketplace), number of marketplace offers, express delivery, category path and promotion tags.
 
 Output as Python dicts, JSON or CSV.
 
@@ -82,9 +82,9 @@ Product row (from the fictional test page in [`tests/fixtures`](tests/fixtures/p
 
 ## Traps
 
-- **Slugs are not always the product name.** Keywords match the URL slug, so `airpods` also finds cases and straps "for AirPods". Filter on `brand` or `category` after reading the pages.
+- **Slugs match accessories too.** Keywords match the URL slug, so `iphone-17-pro-max` returns 177 URLs, and the first 20 are cases and lens protectors "for iPhone 17 Pro Max". Filter on `brand` or `category` after reading the pages.
 - **`lastmod` is the sitemap's generation time,** the same for every URL; it does not tell you which products changed.
-- **Many listings are marketplace offers.** `seller_type` is `sdg` for Sharaf DG's own stock and `marketplace` for third-party sellers; `offers_count` is the number of offers on the page.
+- **Many listings are marketplace offers.** `seller_type` is `first_party` for Sharaf DG's own stock and `marketplace` for third-party sellers; `offers_count` is the number of offers on the page.
 - **Templates are not data.** The HTML contains `{{price}}` and `{{total_review}}` templates for the browser; the parser reads the filled values only.
 
 ## Using it responsibly
